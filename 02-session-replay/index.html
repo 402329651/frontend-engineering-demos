@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>会话恢复与安全重放 · 独立教学演示</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f4f7fc; color: #10253d; font: 17px/1.65 system-ui, sans-serif; }
+        main { max-width: 1120px; margin: auto; padding: 36px 28px; }
+        .eyebrow { color: #607086; font-size: 15px; }
+        h1 { margin: 10px 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.3; }
+        p { margin: 8px 0 20px; }
+        nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0; }
+        button { padding: 11px 16px; border: 1px solid #bfd0e6; border-radius: 10px; background: white; color: #10253d; font: inherit; cursor: pointer; }
+        button:hover { border-color: #1265df; }
+        button:focus-visible { outline: 3px solid #1265df; outline-offset: 3px; }
+        button[aria-pressed="true"] { background: #1265df; color: white; }
+        button:disabled { cursor: wait; opacity: .65; }
+        .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .metric, section { background: white; border: 1px solid #dde5f0; border-radius: 16px; padding: 20px; }
+        .metric strong { display: block; font-size: 38px; color: #1265df; }
+        h2 { font-size: 23px; margin: 0 0 12px; }
+        section { margin-top: 20px; }
+        #summary { background: #e8f4f1; color: #086b67; padding: 16px 20px; border-radius: 12px; margin-top: 20px; }
+        ol { margin: 0; padding-left: 26px; font-size: 16px; }
+        .note { color: #607086; font-size: 14px; margin-top: 20px; }
+        @media (max-width: 620px) { .metrics { grid-template-columns: repeat(2, 1fr); } main { padding: 24px 16px; } }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="eyebrow">前端业务实现与工程取舍 / 02 · 独立假服务，无真实账号与接口</div>
+        <h1>恢复会话，不等于重做业务操作</h1>
+        <p>点击场景，观察实际发送、恢复和执行次数。每次运行使用全新的教学状态。</p>
+        <nav aria-label="选择演示场景" id="scenarios"></nav>
+        <div class="metrics">
+            <div class="metric">业务请求发送<strong id="sends">0</strong></div>
+            <div class="metric">会话恢复<strong id="renewals">0</strong></div>
+            <div class="metric">实际读取执行<strong id="reads">0</strong></div>
+            <div class="metric">实际写入执行<strong id="writes">0</strong></div>
+        </div>
+        <div id="summary" role="status">请选择一个场景。</div>
+        <section><h2>可观察的事件顺序</h2><ol id="events"></ol></section>
+        <p class="note">只有明确安全的读取，才在同一身份内重放至多一次。计数只属于本教学模型，不是生产接口、幂等服务或真实续期验收。</p>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+</body>
+</html>

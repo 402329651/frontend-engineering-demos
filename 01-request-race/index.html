@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>请求合并与结果归属 · 独立教学演示</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #10243a; background: #f5f7fb; font: 16px/1.7 system-ui, sans-serif; }
+    main { max-width: 1080px; padding: 44px 24px; margin: auto; }
+    h1 { margin: 6px 0 16px; font-size: clamp(26px, 4vw, 38px); }
+    h2 { margin-top: 0; font-size: 21px; }
+    .eyebrow { color: #1265df; font-size: 14px; font-weight: 700; }
+    .muted { color: #53657a; }
+    .toolbar, .panels { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+    .panel { background: white; border: 1px solid #d9e2ef; border-radius: 16px; padding: 24px; }
+    .panels > .panel { flex: 1; min-width: 260px; }
+    button, select { font: inherit; border: 1px solid #bac9dc; border-radius: 8px; padding: 8px 14px; background: white; color: inherit; }
+    button { cursor: pointer; }
+    button:hover { background: #edf4ff; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #1265df; outline-offset: 3px; }
+    button:disabled { opacity: .5; cursor: default; }
+    .primary { background: #1265df; color: white; border-color: #1265df; }
+    .primary:hover { background: #0b4fb6; }
+    output { display: block; white-space: pre-wrap; min-height: 125px; }
+    .request { padding: 14px 0; border-top: 1px solid #e4eaf3; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .request span { flex: 1; min-width: 220px; }
+</style>
+<main>
+    <div class="eyebrow">前端业务实现与工程取舍 / 01</div>
+    <h1>少发请求，不等于结果正确</h1>
+    <p class="muted">无网络接口、无随机延迟。选择 A，再选择 B；让 B 先成功，再让 A 成功或失败，比较两个窗口。</p>
+    <div class="toolbar" aria-label="筛选控制">
+        <button id="choose-a" type="button">选择 A</button>
+        <button id="choose-b" type="button">选择 B</button>
+        <label>虚构读取身份 <select id="identity"><option value="reader-1">reader-1</option><option value="reader-2">reader-2</option></select></label>
+        <button id="retry" type="button">重试当前条件</button>
+        <button id="reset" type="button">重置演示</button>
+    </div>
+    <p id="current" class="muted"></p>
+    <div class="panels">
+        <section class="panel"><h2>只有请求合并</h2><output id="unsafe" aria-live="polite">尚未加载</output></section>
+        <section class="panel"><h2>合并 + 消费者有效期 + 结果 key</h2><output id="safe" aria-live="polite">尚未加载</output></section>
+    </div>
+    <section class="panel" aria-labelledby="queue-title">
+        <h2 id="queue-title">手动决定请求完成顺序</h2>
+        <p class="muted">两个窗口是同一条件的两个消费者，共享一次底层加载。请求完成后切到其他条件、再选回，会重新加载；请求层不保存成功缓存。</p>
+        <div id="requests"></div>
+    </section>
+    <p class="muted">这是原生 JavaScript 教学模型，不是 React 组件或真实业务系统验收。刷新或重置可开始新一轮。</p>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>
