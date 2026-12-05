@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>同一轮挑战 · 第 10 篇教学演示</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7fb; color: #10253d; font: 17px/1.7 system-ui, sans-serif; }
+    main { max-width: 1000px; margin: 40px auto; padding: 28px; }
+    h1 { font-size: 34px; } h2 { font-size: 22px; }
+    section { padding: 24px; margin: 18px 0; background: white; border: 1px solid #dbe4f1; border-radius: 16px; }
+    button, input, select { font: inherit; padding: 9px 14px; margin: 5px; border: 1px solid #9cb0cc; border-radius: 7px; }
+    button { background: #1265df; color: white; cursor: pointer; } button:disabled { opacity: .5; cursor: not-allowed; }
+    img { width: 220px; height: 70px; vertical-align: middle; } pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+    #status { min-height: 32px; color: #087f82; } .muted { color: #607086; }
+    label { display: inline-block; } a { color: #1265df; }
+</style>
+<main>
+    <p class="muted">前端业务实现与工程取舍 / 专题 A 第四篇 · 全系列 10</p>
+    <h1>验证码不只是换张图</h1>
+    <p>纯本地假任务；不访问认证或短信接口，不会发送短信。固定虚构手机号 13800000000。</p>
+    <section>
+        <h2>1. 刷新图片，观察整轮关联</h2>
+        <p>奇数轮较慢，偶数轮较快。连续刷新可观察旧任务被忽略。教学答案固定为 A123，不具有防机器人能力。</p>
+        <button id="refresh">刷新挑战</button><img id="captcha" alt="教学验证码，答案 A123" hidden>
+        <label>输入图中字符 <input id="answer" value="A123" maxlength="4" autocomplete="off"></label>
+    </section>
+    <section>
+        <h2>2. 选择假短信结果</h2>
+        <label>适配层响应 <select id="result"><option value="success">明确接受</option><option value="failure">业务拒绝</option><option value="unknown">连接断开，结果未知</option></select></label>
+        <button id="send">发送假短信</button><button id="dispose">卸载模型</button>
+        <p id="status" role="status" aria-live="polite"></p>
+        <p class="muted">发送中锁刷新；成功后图片可刷新，但不会重置冷却期。未知结果不自动重发，也不证明短信没发送。</p>
+    </section>
+    <section><h2>当前快照与任务记录</h2><pre id="snapshot"></pre><pre id="log"></pre></section>
+    <p><a href="README.md">模型边界和测试方法</a>；重新加载页面可重建演示（真实限流不能依赖本页）。</p>
+</main>
+<script type="module" src="app.mjs"></script>
+</html>
